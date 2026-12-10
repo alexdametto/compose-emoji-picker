@@ -62,6 +62,13 @@ android {
     }
 }
 
+kotlin {
+    compilerOptions {
+        languageVersion.set(org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_4)
+        apiVersion.set(org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_4)
+    }
+}
+
 tasks.withType(Test::class.java) {
     testLogging {
         events("passed", "skipped", "failed")
@@ -87,7 +94,6 @@ dependencies {
 
     // Tooling (previews, ...)
     implementation(libs.androidx.ui.tooling.preview.android)
-    implementation(libs.androidx.ui.test.junit4.android)
     debugImplementation(libs.androidx.ui.tooling)
 
     // Lifecycle
@@ -102,6 +108,8 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.ui.test.junit4.android)
+    androidTestImplementation(libs.androidx.ui.test.junit4.android)
     debugImplementation(libs.androidx.ui.test.manifest)
 }
 
@@ -121,7 +129,7 @@ publishing {
         register<MavenPublication>("release") {
             groupId = "com.github.alexdametto"
             artifactId = "compose-emoji-picker"
-            version = "1.1.0"
+            version = "1.1.1"
 
             afterEvaluate {
                 from(components["release"])
