@@ -59,6 +59,10 @@ export function Install() {
         <div className={styles.head}>
           <span className="eyebrow">Install</span>
           <h2 className={styles.heading}>Three steps, one dependency</h2>
+          <p className={styles.requirements}>
+            Requires compileSdk 37.2+, AGP 9.1+ and Compose BOM 2026.12+. On
+            older setups, use version 1.0.1.
+          </p>
         </div>
 
         <div className={styles.editor}>

@@ -18,6 +18,8 @@ For the time being, EmojiPicker only supports 2 languages: English and Italian. 
 
 ## ⚡ How to Use It
 
+Requires compileSdk 37.2+, AGP 9.1+ and Compose BOM 2026.12+. On older setups, use version 1.0.1.
+
 ### 1. Add repository
 
 Add `maven(url = "https://jitpack.io")` in your settings.gradle file, at the end of repositories:
