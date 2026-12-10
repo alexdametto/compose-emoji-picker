@@ -25,3 +25,6 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew test --stacktrace
+
+      - name: Test against the newest Compose BOM
+        run: ./gradlew :compose-emoji-picker:testDebugUnitTest --tests '*EmojiPickerCompatibilityTest' -PruntimeComposeBom=+ --stacktrace

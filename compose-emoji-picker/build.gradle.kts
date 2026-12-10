@@ -2,14 +2,18 @@ import org.gradle.api.tasks.testing.logging.TestExceptionFormat
 
 plugins {
     alias(libs.plugins.android.library)
-    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.compose)
 
     `maven-publish`
 }
 
 android {
     namespace = "dev.alexdametto.compose_emoji_picker"
-    compileSdk = 35
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         minSdk = 24
@@ -32,16 +36,18 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
 
-    composeOptions {
-        kotlinCompilerExtensionVersion = "1.5.14"
-    }
-
-    kotlinOptions {
-        jvmTarget = "11"
-    }
-
     buildFeatures {
         compose = true
+    }
+
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
+
+    publishing {
+        singleVariant("release") {
+            withSourcesJar()
+        }
     }
 
     packaging {
@@ -95,14 +101,27 @@ dependencies {
     androidTestImplementation(libs.mockk.android)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
     debugImplementation(libs.androidx.ui.test.manifest)
+}
+
+providers.gradleProperty("runtimeComposeBom").orNull?.let { bomVersion ->
+    dependencies {
+        testRuntimeOnly(platform("androidx.compose:compose-bom:$bomVersion"))
+    }
+    configurations.matching { it.name.endsWith("UnitTestCompileClasspath") }.configureEach {
+        disableConsistentResolution()
+    }
+    tasks.matching { it.name.endsWith("UnitTestAarMetadata") }.configureEach {
+        enabled = false
+    }
 }
 publishing {
     publications {
         register<MavenPublication>("release") {
             groupId = "com.github.alexdametto"
             artifactId = "compose-emoji-picker"
-            version = "1.0.1"
+            version = "1.1.0"
 
             afterEvaluate {
                 from(components["release"])
